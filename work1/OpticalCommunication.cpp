@@ -2,7 +2,7 @@
 #include <iostream>
 #include <cmath>
 
-namespace BinaryProtocol//二进制
+namespace BinaryProtocol
 {
     cv::Scalar encode(int msg)
     {
@@ -16,12 +16,12 @@ namespace BinaryProtocol//二进制
 
     int decode(cv::Scalar color)
     {
-        double brightness = (color[0] + color[1] + color[2]) / 3.0;
+        int brightness = color[0] + color[1] + color[2];
         return (brightness < 128) ? 1 : 0;
     }
 }
 
-namespace OctalProtocol//八进制
+namespace OctalProtocol
 {
     cv::Scalar getOctalColor(int value)
     {
